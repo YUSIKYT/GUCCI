@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUCCI | Ophidia Small Shoulder Bag</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .gucci-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-gold { color: #D4AF37; }
+        .bg-gold { background-color: #D4AF37; }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        section {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem;
+        }
+
+        .luxury-card {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 4rem;
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            color: #fff;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <nav class="fixed top-0 w-full z-50 p-8 flex justify-between items-center bg-gradient-to-b from-black/90 to-transparent">
+        <div class="text-2xl font-bold tracking-[0.5em] gucci-font uppercase">GUCCI</div>
+        <div class="hidden lg:flex space-x-12 text-[10px] uppercase tracking-[0.3em] font-light text-gray-400">
+            <a href="#hero" class="hover:text-gold transition">Ophidia</a>
+            <a href="#heritage" class="hover:text-gold transition">Наследие</a>
+            <a href="#details" class="hover:text-gold transition">Детали</a>
+            <a href="#specs" class="hover:text-gold transition">Характеристики</a>
+        </div>
+        <button class="bg-gold text-white px-10 py-2.5 text-[10px] uppercase tracking-widest font-bold hover:bg-white hover:text-black transition duration-500">Заказать</button>
+    </nav>
+
+    <section id="hero">
+        <div class="container mx-auto">
+            <div class="max-w-2xl reveal">
+                <span class="text-gold uppercase tracking-[0.6em] text-[10px] mb-6 block font-bold italic">The Ophidia Universe</span>
+                <h1 class="hero-title">Ophidia<br>Shoulder Bag</h1>
+                <p class="text-xl mt-8 text-gray-400 font-light leading-relaxed">
+                    Символ вневременной элегантности. Коллекция Ophidia объединяет легендарные коды Дома — канву GG Supreme и фирменную фурнитуру Double G.
+                </p>
+                <div class="mt-16 flex space-x-12 items-center">
+                    <div class="text-center">
+                        <p class="text-gold text-2xl font-bold gucci-font">1921</p>
+                        <p class="text-[9px] uppercase tracking-tighter text-gray-500">Год основания</p>
+                    </div>
+                    <div class="text-center border-l border-white/10 pl-12">
+                        <p class="text-gold text-2xl font-bold gucci-font">Handmade</p>
+                        <p class="text-[9px] uppercase tracking-tighter text-gray-500">Ручная работа</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down text-gold uppercase tracking-[0.3em] text-[10px]">Scroll</div>
+    </section>
+
+    <section id="heritage">
+        <div class="container mx-auto grid lg:grid-cols-2 gap-20">
+            <div class="luxury-card reveal">
+                <h2 class="text-5xl mb-12 italic tracking-tight">Наследие Дома</h2>
+                <p class="text-gray-400 leading-loose font-light mb-8">
+                    Впервые представленная в круизной коллекции 2018 года, линия Ophidia быстро стала современной классикой. Она отдает дань уважения 70-м годам — эпохе, когда логотип Double G стал международным символом роскоши.
+                </p>
+                <p class="text-gray-400 leading-loose font-light">
+                    Каждое изделие Ophidia — это мост между прошлым и будущим, где архивные элементы Gucci оживают в современных силуэтах.
+                </p>
+            </div>
+            <div></div>
+        </div>
+    </section>
+
+    <section id="details">
+        <div class="container mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="hidden lg:block"></div>
+            <div class="luxury-card reveal">
+                <h2 class="text-4xl mb-10 italic">Искусство материалов</h2>
+                <div class="space-y-10">
+                    <div class="group">
+                        <h4 class="text-gold text-[12px] uppercase tracking-[0.4em] mb-4 group-hover:translate-x-2 transition-transform duration-300">Канва GG Supreme</h4>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">Бежево-песочная ткань с низким содержанием углерода. Прочный, износостойкий и экологичный материал, ставший визитной карточкой Gucci.</p>
+                    </div>
+                    <div class="group">
+                        <h4 class="text-gold text-[12px] uppercase tracking-[0.4em] mb-4 group-hover:translate-x-2 transition-transform duration-300">Золотая фурнитура</h4>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">Фурнитура в оттенке состаренного золота. Каждая деталь проходит процесс гальванизации для обеспечения долговечного блеска.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto luxury-card reveal">
+                <h2 class="text-4xl mb-12 text-center italic">Характеристики</h2>
+                <div class="grid md:grid-cols-2 gap-x-20 gap-y-12">
+                    <ul class="space-y-4 text-sm font-light text-gray-400">
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Размеры:</span> <span class="text-white">25 x 15 x 7 см</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Вес:</span> <span class="text-white">0.5 кг</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Материал:</span> <span class="text-white">GG Supreme / Кожа</span></li>
+                    </ul>
+                    <ul class="space-y-4 text-sm font-light text-gray-400">
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Подкладка:</span> <span class="text-white">Микрофибра</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Производство:</span> <span class="text-white">Италия</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Артикул:</span> <span class="text-white">#547551</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-24 bg-black border-t border-white/5 text-center">
+        <div class="container mx-auto px-4">
+            <div class="text-3xl font-bold tracking-[0.7em] gucci-font mb-6 text-white">GUCCI</div>
+            <p class="text-[10px] text-gray-600 uppercase tracking-[0.5em] mb-8">Official Presentation • 2026</p>
+            <div class="flex justify-center space-x-8 text-[9px] uppercase tracking-widest text-gray-500">
+                <a href="#" class="hover:text-gold">Instagram</a>
+                <a href="#" class="hover:text-gold">Facebook</a>
+                <a href="#" class="hover:text-gold">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let scene, camera, renderer, bagGroup;
+        const container = document.getElementById('canvas-container');
+
+        function createGGTexture() {
+            const size = 1024;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#ccb196'; 
+            ctx.fillRect(0, 0, size, size);
+            
+            for(let i=0; i<30000; i++) {
+                ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`;
+                ctx.fillRect(Math.random()*size, Math.random()*size, 1, 1);
+            }
+
+            ctx.fillStyle = '#513b2e';
+            ctx.font = 'bold 44px serif';
+            ctx.textAlign = 'center';
+            
+            const step = 128;
+            for(let x=0; x<size+step; x+=step) {
+                for(let y=0; y<size+step; y+=step) {
+                    const offsetX = (y / step) % 2 === 0 ? 0 : step/2;
+                    ctx.save();
+                    ctx.translate(x + offsetX, y);
+                    ctx.fillText('G', -14, 0);
+                    ctx.scale(-1, 1);
+                    ctx.fillText('G', -14, 0);
+                    ctx.restore();
+                    ctx.fillRect(x + offsetX + step/2 - 2, y + step/2 - 2, 4, 4);
+                }
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+            texture.repeat.set(2, 2);
+            texture.anisotropy = 16;
+            return texture;
+        }
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+            dirLight.position.set(5, 10, 5);
+            scene.add(dirLight);
+
+            bagGroup = new THREE.Group();
+
+            const ggTexture = createGGTexture();
+            const canvasMat = new THREE.MeshStandardMaterial({ map: ggTexture, roughness: 0.85 });
+            const leatherMat = new THREE.MeshStandardMaterial({ color: 0x3d2b1f, roughness: 0.65 });
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xe5c185, metalness: 0.9, roughness: 0.2 });
+
+            const shape = new THREE.Shape();
+            shape.moveTo(-2.2, -1.2);
+            shape.quadraticCurveTo(0, -1.7, 2.2, -1.2);
+            shape.lineTo(2.4, 0.5);
+            shape.quadraticCurveTo(0, -0.1, -2.4, 0.5);
+            shape.closePath();
+
+            const bodyGeom = new THREE.ExtrudeGeometry(shape, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 10 });
+            bodyGeom.center();
+            const body = new THREE.Mesh(bodyGeom, canvasMat);
+            body.rotation.y = Math.PI / 2;
+            bagGroup.add(body);
+
+            const trim = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.5, 4.9), leatherMat);
+            trim.position.y = 0.85; 
+            bagGroup.add(trim);
+
+            const strapCurve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(0, 0.85, 2.3),
+                new THREE.Vector3(0, 4.0, 0),
+                new THREE.Vector3(0, 0.85, -2.3)
+            ]);
+            bagGroup.add(new THREE.Mesh(new THREE.TubeGeometry(strapCurve, 64, 0.07, 12, false), leatherMat));
+
+            const logoGroup = new THREE.Group();
+            const gGeom = new THREE.TorusGeometry(0.2, 0.04, 16, 64, Math.PI * 1.6);
+            const g1 = new THREE.Mesh(gGeom, goldMat); g1.position.x = -0.14;
+            const g2 = new THREE.Mesh(gGeom, goldMat); g2.position.x = 0.14; g2.rotation.y = Math.PI;
+            logoGroup.add(g1, g2);
+            logoGroup.position.set(0.65, 0.85, 0);
+            logoGroup.rotation.y = Math.PI / 2;
+            bagGroup.add(logoGroup);
+
+            scene.add(bagGroup);
+            camera.position.set(0, 0, 9);
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        function setupAnimations() {
+            // Героическая анимация появления
+            gsap.from(bagGroup.scale, { x: 0, y: 0, z: 0, duration: 2.5, ease: "expo.out" });
+
+            // Секция Heritage: Сумка уходит вправо
+            gsap.to(bagGroup.position, {
+                scrollTrigger: {
+                    trigger: "#heritage",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                },
+                x: 3,
+                y: -1
+            });
+
+            // Секция Details: Сумка уходит влево и вращается
+            gsap.to(bagGroup.position, {
+                scrollTrigger: {
+                    trigger: "#details",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                },
+                x: -3,
+                y: 0.5
+            });
+
+            // Секция Specs: Сумка центрируется и увеличивается
+            gsap.to(bagGroup.position, {
+                scrollTrigger: {
+                    trigger: "#specs",
+                    start: "top bottom",
+                    scrub: 1
+                },
+                x: 0,
+                y: 2,
+                z: 2
+            });
+
+            // Появление текстовых блоков
+            gsap.utils.toArray('.reveal').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (bagGroup) {
+                bagGroup.rotation.y += 0.003;
+                bagGroup.position.y += Math.sin(Date.now() * 0.001) * 0.002;
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        window.onload = () => {
+            init();
+            setupAnimations();
+            animate();
+        };
+    </script>
+</body>
+</html>
